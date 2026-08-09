@@ -22,27 +22,40 @@ app.use(express.static(path.join(__dirname, 'public')));
 const MONGODB_URI = process.env.MONGODB_URI;
 
 if (MONGODB_URI) {
+  console.log('Attempting connection to MongoDB Atlas...');
   mongoose
-    .connect(MONGODB_URI)
+    .connect(MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000 // 10s timeout
+    })
     .then(() => {
-      console.log('Successfully connected to MongoDB Atlas.');
+      console.log('Successfully connected to MongoDB Atlas database.');
     })
     .catch((err) => {
-      console.error('MongoDB connection error:', err.message);
-      console.warn('Application running with database disconnected. Favorites API will return 503.');
+      console.error('MongoDB Atlas connection failure:', err.message);
+      console.warn('Verify MongoDB Atlas Network Access (0.0.0.0/0) and credentials in Render Environment Variables.');
     });
+
+  mongoose.connection.on('error', (err) => {
+    console.error('MongoDB connection runtime error:', err.message);
+  });
+
+  mongoose.connection.on('disconnected', () => {
+    console.warn('MongoDB connection disconnected.');
+  });
 } else {
-  console.warn('Warning: MONGODB_URI is not defined in environment variables.');
-  console.warn('Application starting without database persistence. Set MONGODB_URI to enable Favorites feature.');
+  console.warn('Warning: MONGODB_URI environment variable is not defined.');
+  console.warn('Application running without database persistence. Set MONGODB_URI to enable Favorites API.');
 }
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
-  const dbStatus = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+  const readyStateMap = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  const dbState = readyStateMap[mongoose.connection.readyState] || 'unknown';
+
   return res.status(200).json({
     status: 'OK',
     message: 'Quote Generator API is running',
-    database: dbStatus,
+    database: dbState,
     timestamp: new Date().toISOString()
   });
 });
