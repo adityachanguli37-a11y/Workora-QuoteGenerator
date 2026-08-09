@@ -220,13 +220,13 @@ This application is ready to deploy as a **Single Render Web Service**.
 2. Click **New +** -> **Web Service**.
 3. Connect your GitHub repository: `https://github.com/adityachanguli37-a11y/Workora-QuoteGenerator.git`
 4. Set configuration parameters:
-   - **Name**: `workora-quote-generator`
+   - **Name**: `workora-quotegenerator`
    - **Environment**: `Node`
    - **Build Command**: `npm install`
    - **Start Command**: `npm start`
 5. Add **Environment Variables**:
    - `MONGODB_URI`: `your_mongodb_atlas_connection_string`
-   - `CLIENT_URL`: `https://your-app-name.onrender.com`
+   - `CLIENT_URL`: `https://workora-quotegenerator.onrender.com`
 6. Click **Create Web Service**.
 
 ---
@@ -251,8 +251,8 @@ This application is ready to deploy as a **Single Render Web Service**.
 
 ```text
 GitHub Repository:
-https://github.com/adityachanguli37-a11y/Workora-QuoteGenerator.git
+https://github.com/adityachanguli37-a11y/Workora-QuoteGenerator
 
 Live Web App:
-[PASTE_LIVE_URL_HERE]
+https://workora-quotegenerator.onrender.com
 ```
