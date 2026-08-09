@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator | Daily Inspiration & History</title>
+  <meta name="description" content="Discover inspiring daily quotes, save your favorites to persistent storage, and share them easily. Workora Full-Stack Development Internship Project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="badge">Workora Full-Stack Project</div>
+      <h1 class="app-title">QUOTE GENERATOR</h1>
+      <p class="app-subtitle">Daily inspiration for your mind and soul</p>
+    </header>
+
+    <main class="quote-card-section">
+      <div class="quote-card" id="quoteCard">
+        <div class="quote-badge" id="quoteBadge">
+          <span class="pulse-dot"></span>
+          <span id="badgeText">Quote of the Day</span>
+        </div>
+
+        <div class="quote-content" id="quoteContent">
+          <div class="quote-mark quote-mark-left">“</div>
+          <p class="quote-text" id="quoteText">Loading quote...</p>
+          <div class="quote-mark quote-mark-right">”</div>
+        </div>
+
+        <p class="quote-author" id="quoteAuthor">— Loading author</p>
+
+        <div class="quote-actions">
+          <button id="btnNewQuote" class="btn btn-primary" title="Fetch a new random quote">
+            <span class="btn-icon">🎲</span>
+            <span>New Quote</span>
+          </button>
+          
+          <button id="btnFavorite" class="btn btn-secondary" title="Save to favorites">
+            <span class="btn-icon" id="favIcon">♡</span>
+            <span id="favText">Favorite</span>
+          </button>
+          
+          <button id="btnCopy" class="btn btn-tertiary" title="Copy to clipboard">
+            <span class="btn-icon">📋</span>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <section class="favorites-section">
+      <div class="favorites-header">
+        <h2 class="favorites-title">
+          <span>Favorite History</span>
+          <span class="history-count-badge" id="historyCount">0</span>
+        </h2>
+        <button id="btnRefreshHistory" class="btn-icon-only" title="Refresh favorites">🔄</button>
+      </div>
+
+      <div class="favorites-grid" id="favoritesGrid"></div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Built for <strong>Workora Full-Stack Internship</strong> • Powered by Node.js, Express & MongoDB</p>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
