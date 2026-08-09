@@ -247,12 +247,7 @@ This application is ready to deploy as a **Single Render Web Service**.
 
 ---
 
-## 📝 Internship Submission Links
+## 📝 Submission Links
 
-```text
-GitHub Repository:
-https://github.com/adityachanguli37-a11y/Workora-QuoteGenerator
-
-Live Web App:
-https://workora-quotegenerator.onrender.com
-```
+- **GitHub Repository**: https://github.com/adityachanguli37-a11y/Workora-QuoteGenerator
+- **Live Web App**: https://workora-quotegenerator.onrender.com
